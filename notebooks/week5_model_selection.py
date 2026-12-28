@@ -2,7 +2,7 @@
 Run this script, review week5_replay.csv against the JSON rubric and fill score
 and failure manually. Keep the archived evaluation_results file unchanged.
 """
-import csv, json, time, statistics
+import csv, json, time, sys
 from pathlib import Path
 from urllib.request import build_opener, ProxyHandler
 from datetime import datetime, timezone
@@ -28,6 +28,16 @@ def main():
     assert [x["id"] for x in items]==[f"E{i:02}" for i in range(1,11)]
     assert len({x["question"] for x in items})==10 and len({x["item_type"] for x in items})==3
     assert all(all(x[k] for k in "requirement_id question evidence ground_truth ground_truth_source scoring_note metric category difficulty_or_risk".split()) for x in items)
+    if sys.argv[1:] == ["--playground"]:
+        print("Groq Playground | openai/gpt-oss-120b | temperature 0 | seed 42 | max completion tokens 96")
+        print("Low reasoning, top p 1, streaming on, tools off. Clear each chat, then re-enter System.")
+        print("System:", SYSTEM)
+        smoke_item = dict(id="Smoke", evidence="[P0] The pot is blue.", question="What colour is the pot?")
+        for item in [smoke_item] + items:
+            print(item["id"])
+            print("Evidence: "+item["evidence"]+"\nQuestion: "+item["question"])
+        print("Record final answer, round trip and token counts. Exclude smoke. Score manually against JSON.")
+        return
     tags={x["name"]:x["digest"] for x in api("tags")["models"]}
     for m,prefix in MODELS.items():
         if not tags[m].startswith(prefix): raise ValueError("Checkpoint changed: "+m)
