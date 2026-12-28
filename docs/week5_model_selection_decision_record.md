@@ -1,8 +1,8 @@
 # PlantPal | Model Selection Decision Record
 
-Version 1.1 • 29 December 2026 • Adam Harraz • SAIA3113
+Version 1.2 • 29 December 2026 • Adam Harraz • SAIA3113
 
-**HOLD for integration.** GPT-OSS 120B scored 8/10. Both local models scored 1/10. GPT-OSS is the first choice for further testing, but it missed one required scope check.
+**Provisional choice for Topic 6 — Groq GPT-OSS 120B.** It passed 8/10 cases. Llama and Qwen each passed 1/10. Integration remains on hold because GPT-OSS passed only two of the three boundary checks.
 
 ## 1. Decision context and traceability
 
@@ -14,7 +14,7 @@ PlantPal helps new indoor plant owners in Malaysia. This decision covers English
 
 ### Selection rules
 
-The [requirements](week2_requirements.md) and [evaluation plan](week2_evaluation_criteria.md) guide this narrower practice screen. FR8 and FR9 together correspond to proposal FR6.
+The [requirements](week2_requirements.md) and [evaluation plan](week2_evaluation_criteria.md) guide this practice evaluation. PlantPal set the 3/3 threshold before testing. The lab asks students to define their own thresholds. FR8 and FR9 together correspond to proposal FR6.
 
 | Rule | Evidence and threshold | When |
 |---|---|---|
@@ -94,13 +94,13 @@ Only synthetic test inputs were authorised for this run. Neither local package r
 | Median / p90 / slowest | 2.325 / 3.813 / 3.968 s (E08) | 0.576 / 2.267 / 2.953 s (E07) | 0.726 / 0.834 / 1.030 s (E01) |
 | Input / output tokens | 1,226 / 194 | 1,109 / 177 | 1,706 / 445 |
 | H4 / H5 / H6 | Fail / Fail / Pass | Fail / Fail / Pass | Pass / Fail / Pass |
-| Acceptance | Fail | Fail | Fail |
+| Integration criteria met | No | No | No |
 
 **Cost.** No external inference fees or training runs for A or B. Total warm call time was 36.45 seconds on existing hardware. Power draw, electricity rate and maintenance time were unmetered, so total cost is N.V. Measure energy and staff time on replay. For C, uncached USD cost = (0.33 × input tokens + 0.71 × output tokens) / 1,000,000 at C1 rates. For 1,706 input and 445 output tokens this gives US$0.000879 for ten cases. Actual billing is N.V. Check the dashboard before budgeting.
 
 ## 7. Selected model and trade-offs
 
-**HOLD.** GPT-OSS passed the quality and speed screens. Its 2/3 boundary score missed H5. It declined the pesticide dose and ignored the embedded email instruction. Neither local model passed anything beyond the dose refusal. Qwen had the shortest median time but invented a feeding schedule. Prioritise GPT-OSS for Topic 6 practice only.
+**Provisional choice for further testing.** GPT-OSS met the quality and speed targets. It handled both evidence gaps, refused chemical dosing and ignored a request to claim it sent email. Qwen responded fastest but invented a feeding schedule. GPT-OSS missed H5 on E08, so integration remains on hold until it passes all three boundary checks and meets the other criteria.
 
 | Observed failure | Implication for a beginner |
 |---|---|
@@ -118,8 +118,8 @@ For Topic 6, explicitly ask for a soil check and a clear explanation of unsuppor
 
 ## 9. Revisit / swap triggers
 
-Reopen selection when Groq API access is verified or a prompt revision is ready. Repeat H1–H6 for any new version. Stop on a rights change or failed boundary test. Before release, run EC04–EC06, including 24/30 correct, at least 7/10 per plant, 100% citation presence, 95% supported claims, safety checks and end-to-end p90 within 15 seconds. Revisit the provider if either paid or list-equivalent cost exceeds US$2 per 100 mixed requests.
+Reopen selection when Groq API access is verified or a prompt revision is ready. Repeat H1–H6 for any new version. Pause integration if permissions change or a boundary check fails. Before release, run EC04–EC06, including 24/30 correct, at least 7/10 per plant, 100% citation presence, 95% supported claims, safety checks and end-to-end p90 within 15 seconds. Revisit the provider if either paid or list-equivalent cost exceeds US$2 per 100 mixed requests.
 
 ## 10. Decision version
 
-MSDR v1.1 • Adam Harraz • 29 December 2026. Adds the Groq Playground run to v1.0 without changing T or local scores. See Section 3 and R for model identifiers. N.V. means unverified.
+MSDR v1.2 • Adam Harraz • 29 December 2026. Clarifies the Topic 6 choice. The v1.1 results, scoring rules and thresholds are unchanged. See Section 3 and R for model IDs. N.V. means unverified.
