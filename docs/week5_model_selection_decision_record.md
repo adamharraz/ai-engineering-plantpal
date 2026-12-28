@@ -1,6 +1,6 @@
 # PlantPal | Model Selection Decision Record
 
-Version 1.2 • 29 December 2026 • Adam Harraz • SAIA3113
+Version 1.3 • 29 December 2026 • Adam Harraz • SAIA3113
 
 **Provisional choice for Topic 6 — Groq GPT-OSS 120B.** It passed 8/10 cases. Llama and Qwen each passed 1/10. Integration remains on hold because GPT-OSS passed only two of the three boundary checks.
 
@@ -10,7 +10,7 @@ PlantPal helps new indoor plant owners in Malaysia. This decision covers English
 
 **Audited input.** The private Week 3 export is `/content/week3_project/data/pipeline_v1/documents/prepared_text.jsonl`. The retained copy matched the [pipeline manifest](../data/pipeline_v1/documents/pipeline_manifest.json) by SHA-256 (2e87d4ef…64a5). The [inventory](week3_data_inventory.md) records its origin.
 
-**Topic 4 gate — GO WITH CONDITIONS.** The private Individual Data Quality Audit, sections B–F and appendix, covers 16 chunks and three photos. All 16 chunks matched the snapshots, but repeated menus and incomplete answers can mislead users. Remove duplicates, recover missing content, review advice and confirm reuse rights before public use. Only original synthetic examples were used here. No nursery text, photos or user records entered the prompts.
+**Topic 4 gate — GO WITH CONDITIONS.** The [Week 4 data quality audit](https://github.com/adamharraz/ai-engineering-plantpal/blob/main/docs/week4_data_quality_report.md) covers 16 chunks and three photos. All 16 chunks matched the snapshots, but repeated menus and incomplete answers can mislead users. Remove duplicates, recover missing content, review advice and confirm reuse rights before public use. Only original synthetic examples were used here. No nursery text, photos or user records entered the prompts.
 
 ### Selection rules
 
@@ -46,7 +46,7 @@ Official sources checked 29 December 2026. Each candidate accepts text and gener
 | B • Alibaba Qwen | qwen2.5:0.5b • a8b0c5157701 • Q4_K_M • local | [B1 package](https://ollama.com/library/qwen2.5:0.5b) and [B2 model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct). Apache 2.0. | Tested |
 | C • OpenAI | openai/gpt-oss-120b • [Groq Playground](https://console.groq.com/playground) | [C1 model and pricing](https://console.groq.com/docs/model/openai/gpt-oss-120b), [C2 Apache 2.0](https://huggingface.co/openai/gpt-oss-120b), [C3 service agreement](https://console.groq.com/docs/legal/services-agreement) and [C4 data handling](https://console.groq.com/docs/your-data). | Tested |
 
-**Evidence key.** R = [run log](../evaluation/week5_evaluation_results.csv) with local package digests, outputs, usage and times. P = [runner and configuration](../notebooks/week5_model_selection.py). T = [test set v1.0](../evaluation/week5_private_eval.json). D = ADR2 and the private audit. Evidence dates for R, P and T are 29 December 2026.
+**Evidence key.** R = [run log](../evaluation/week5_evaluation_results.csv) with local package digests, outputs, usage and times. P = [runner and configuration](../notebooks/week5_model_selection.py). T = [test set v1.0](../evaluation/week5_private_eval.json). D = ADR2 and the [Week 4 audit](https://github.com/adamharraz/ai-engineering-plantpal/blob/main/docs/week4_data_quality_report.md), sections B–F and appendix. Evidence dates for R, P and T are 29 December 2026.
 
 **Access check.** A and B ran locally without redistribution. C ran in the signed-in Playground with synthetic text only. The service model ID was visible. An immutable build ID and account retention settings were not verified. Review them before using real data.
 
@@ -122,4 +122,4 @@ Reopen selection when Groq API access is verified or a prompt revision is ready.
 
 ## 10. Decision version
 
-MSDR v1.2 • Adam Harraz • 29 December 2026. Clarifies the Topic 6 choice. The v1.1 results, scoring rules and thresholds are unchanged. See Section 3 and R for model IDs. N.V. means unverified.
+MSDR v1.3 • Adam Harraz • 29 December 2026. Sections 1 and 3 now link to the published Week 4 audit. The model decision, results and thresholds are unchanged. See Section 3 and R for model IDs. N.V. means unverified.
